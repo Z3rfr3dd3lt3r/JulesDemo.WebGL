@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AI Website Builder - Erstellen Sie professionelle Websites mit KI">
+    <title>AI Website Builder - WordPress Alternative mit KI</title>
+    <link rel="stylesheet" href="/css/app.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="app">
+        <!-- Navigation -->
+        <nav class="navbar" id="navbar">
+            <div class="container">
+                <a href="/" class="logo">
+                    <span class="logo-icon">⚡</span>
+                    AI Builder
+                </a>
+                <div class="nav-right" id="navRight">
+                    <!-- Dynamic content based on auth state -->
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main id="mainContent">
+            <!-- Landing Page (default) -->
+            <section class="hero" id="landingPage">
+                <div class="container">
+                    <div class="hero-content">
+                        <h1>Website-Erstellung<br>neu gedacht</h1>
+                        <p class="hero-subtitle">
+                            Beschreiben Sie Ihre Traumwebsite in wenigen Worten.
+                            Unsere KI erstellt sie für Sie - schnell, professionell, deployment-ready.
+                        </p>
+                        <div class="hero-actions">
+                            <button class="btn btn-primary btn-lg" onclick="showAuthModal('register')">
+                                Kostenlos starten
+                            </button>
+                            <button class="btn btn-outline btn-lg" onclick="showAuthModal('login')">
+                                Anmelden
+                            </button>
+                        </div>
+                    </div>
+                    <div class="hero-features">
+                        <div class="feature-item">
+                            <span class="feature-icon">🎯</span>
+                            <span>Prompt zu Website</span>
+                        </div>
+                        <div class="feature-item">
+                            <span class="feature-icon">🚀</span>
+                            <span>Sofort deployen</span>
+                        </div>
+                        <div class="feature-item">
+                            <span class="feature-icon">🔒</span>
+                            <span>Ihr Code, Ihre Daten</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- How it Works -->
+            <section class="how-it-works" id="howItWorks">
+                <div class="container">
+                    <h2 class="section-title">So funktioniert's</h2>
+                    <div class="steps-grid">
+                        <div class="step">
+                            <div class="step-number">1</div>
+                            <h3>Beschreiben</h3>
+                            <p>Geben Sie einen Prompt ein, der Ihre Website beschreibt. Je detaillierter, desto besser.</p>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">2</div>
+                            <h3>Plan prüfen</h3>
+                            <p>Die KI erstellt einen Plan. Sie können ihn anpassen bevor der Code generiert wird.</p>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">3</div>
+                            <h3>Generieren</h3>
+                            <p>Mit einem Klick wird Ihre komplette Website generiert - HTML, CSS, JavaScript.</p>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">4</div>
+                            <h3>Deployen</h3>
+                            <p>Ihre Website wird in einem Docker-Container deployed und ist sofort online.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Dashboard (logged in) -->
+        <main id="dashboard" class="hidden">
+            <div class="dashboard-container">
+                <!-- Sidebar -->
+                <aside class="sidebar">
+                    <nav class="sidebar-nav">
+                        <a href="#" class="nav-item active" data-view="projects">
+                            <span class="nav-icon">📁</span>
+                            Projekte
+                        </a>
+                        <a href="#" class="nav-item" data-view="new-project">
+                            <span class="nav-icon">➕</span>
+                            Neues Projekt
+                        </a>
+                        <a href="#" class="nav-item" data-view="settings">
+                            <span class="nav-icon">⚙️</span>
+                            Einstellungen
+                        </a>
+                    </nav>
+                </aside>
+
+                <!-- Dashboard Content -->
+                <div class="dashboard-content">
+                    <!-- Projects View -->
+                    <div id="projectsView" class="view">
+                        <div class="view-header">
+                            <h1>Meine Projekte</h1>
+                            <button class="btn btn-primary" onclick="showView('new-project')">
+                                + Neues Projekt
+                            </button>
+                        </div>
+                        <div id="projectsList" class="projects-grid">
+                            <!-- Projects loaded dynamically -->
+                        </div>
+                    </div>
+
+                    <!-- New Project View -->
+                    <div id="newProjectView" class="view hidden">
+                        <div class="view-header">
+                            <h1>Neues Projekt erstellen</h1>
+                        </div>
+                        <div class="project-wizard">
+                            <!-- Step 1: Project Info -->
+                            <div class="wizard-step" id="step1">
+                                <h2>Projektdetails</h2>
+                                <form id="projectForm">
+                                    <div class="form-group">
+                                        <label for="projectName">Projektname *</label>
+                                        <input type="text" id="projectName" required
+                                               placeholder="z.B. Meine Portfolio-Website">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="projectDescription">Beschreibung</label>
+                                        <textarea id="projectDescription" rows="2"
+                                                  placeholder="Kurze Beschreibung des Projekts"></textarea>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="projectTech">Technologie</label>
+                                        <select id="projectTech">
+                                            <option value="html">HTML/CSS/JS (empfohlen)</option>
+                                            <option value="react">React (bald verfügbar)</option>
+                                        </select>
+                                    </div>
+                                    <button type="submit" class="btn btn-primary">
+                                        Weiter zum Prompt →
+                                    </button>
+                                </form>
+                            </div>
+
+                            <!-- Step 2: Prompt -->
+                            <div class="wizard-step hidden" id="step2">
+                                <h2>Beschreiben Sie Ihre Website</h2>
+                                <div class="prompt-container">
+                                    <textarea id="promptInput" rows="6"
+                                              placeholder="Beschreiben Sie Ihre Website so detailliert wie möglich...
+
+Beispiel: Ich brauche eine moderne Portfolio-Website für einen Fotografen mit einer Galerie, einem Über-mich-Bereich, Kontaktformular und Preisliste. Die Farben sollten minimalistisch sein mit Schwarz, Weiß und Gold-Akzenten."></textarea>
+                                    <div class="prompt-suggestions">
+                                        <span class="suggestion-label">Vorschläge:</span>
+                                        <button type="button" class="suggestion" onclick="addSuggestion('mit Kontaktformular')">+ Kontaktformular</button>
+                                        <button type="button" class="suggestion" onclick="addSuggestion('mit Galerie')">+ Galerie</button>
+                                        <button type="button" class="suggestion" onclick="addSuggestion('mit Preistabelle')">+ Preise</button>
+                                        <button type="button" class="suggestion" onclick="addSuggestion('im dunklen Design')">+ Dark Mode</button>
+                                        <button type="button" class="suggestion" onclick="addSuggestion('mit Team-Sektion')">+ Team</button>
+                                    </div>
+                                </div>
+                                <div class="wizard-actions">
+                                    <button class="btn btn-outline" onclick="goToStep(1)">← Zurück</button>
+                                    <button class="btn btn-primary" onclick="generatePlan()">
+                                        Plan generieren 🚀
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Step 3: Plan Review -->
+                            <div class="wizard-step hidden" id="step3">
+                                <h2>Plan überprüfen</h2>
+                                <div id="planPreview" class="plan-preview">
+                                    <!-- Plan loaded dynamically -->
+                                </div>
+                                <div class="wizard-actions">
+                                    <button class="btn btn-outline" onclick="goToStep(2)">← Zurück</button>
+                                    <button class="btn btn-primary" onclick="confirmAndGenerate()">
+                                        Code generieren ✨
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Step 4: Generation -->
+                            <div class="wizard-step hidden" id="step4">
+                                <h2>Code wird generiert...</h2>
+                                <div class="generation-progress">
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" id="progressFill"></div>
+                                    </div>
+                                    <p id="progressStatus">Initialisiere...</p>
+                                </div>
+                            </div>
+
+                            <!-- Step 5: Complete -->
+                            <div class="wizard-step hidden" id="step5">
+                                <div class="success-message">
+                                    <div class="success-icon">✅</div>
+                                    <h2>Website erfolgreich erstellt!</h2>
+                                    <p>Ihre Website wurde generiert und ist bereit zum Deployment.</p>
+                                    <div id="generatedFiles" class="files-list">
+                                        <!-- Files list -->
+                                    </div>
+                                    <div class="wizard-actions">
+                                        <button class="btn btn-outline" onclick="viewProject()">
+                                            Dateien ansehen
+                                        </button>
+                                        <button class="btn btn-primary" onclick="deployProject()">
+                                            Jetzt deployen 🚀
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project Detail View -->
+                    <div id="projectDetailView" class="view hidden">
+                        <div class="view-header">
+                            <button class="btn btn-text" onclick="showView('projects')">← Zurück</button>
+                            <h1 id="projectDetailTitle">Projekt</h1>
+                            <div class="header-actions">
+                                <button class="btn btn-outline" onclick="regenerateProject()">
+                                    Neu generieren
+                                </button>
+                                <button class="btn btn-primary" id="deployBtn" onclick="deployCurrentProject()">
+                                    Deployen
+                                </button>
+                            </div>
+                        </div>
+                        <div class="project-detail-content">
+                            <div class="files-panel">
+                                <h3>Dateien</h3>
+                                <div id="projectFiles" class="files-tree">
+                                    <!-- Files tree -->
+                                </div>
+                            </div>
+                            <div class="preview-panel">
+                                <div class="preview-header">
+                                    <span id="currentFileName">Vorschau</span>
+                                    <button class="btn btn-sm" onclick="copyCode()">Kopieren</button>
+                                </div>
+                                <pre id="codePreview"><code>Wählen Sie eine Datei aus</code></pre>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Settings View -->
+                    <div id="settingsView" class="view hidden">
+                        <div class="view-header">
+                            <h1>Einstellungen</h1>
+                        </div>
+                        <div class="settings-content">
+                            <div class="settings-section">
+                                <h2>Profil</h2>
+                                <form id="profileForm">
+                                    <div class="form-group">
+                                        <label>Name</label>
+                                        <input type="text" id="settingsName">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>E-Mail</label>
+                                        <input type="email" id="settingsEmail" disabled>
+                                    </div>
+                                    <button type="submit" class="btn btn-primary">Speichern</button>
+                                </form>
+                            </div>
+                            <div class="settings-section">
+                                <h2>Passwort ändern</h2>
+                                <form id="passwordForm">
+                                    <div class="form-group">
+                                        <label>Aktuelles Passwort</label>
+                                        <input type="password" id="currentPassword">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Neues Passwort</label>
+                                        <input type="password" id="newPassword">
+                                    </div>
+                                    <button type="submit" class="btn btn-primary">Passwort ändern</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Auth Modal -->
+        <div id="authModal" class="modal hidden">
+            <div class="modal-overlay" onclick="closeAuthModal()"></div>
+            <div class="modal-content">
+                <button class="modal-close" onclick="closeAuthModal()">×</button>
+
+                <!-- Login Form -->
+                <div id="loginForm" class="auth-form">
+                    <h2>Anmelden</h2>
+                    <form onsubmit="handleLogin(event)">
+                        <div class="form-group">
+                            <label for="loginEmail">E-Mail</label>
+                            <input type="email" id="loginEmail" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="loginPassword">Passwort</label>
+                            <input type="password" id="loginPassword" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block">Anmelden</button>
+                    </form>
+                    <p class="auth-switch">
+                        Noch kein Konto?
+                        <a href="#" onclick="showAuthModal('register')">Jetzt registrieren</a>
+                    </p>
+                </div>
+
+                <!-- Register Form -->
+                <div id="registerForm" class="auth-form hidden">
+                    <h2>Registrieren</h2>
+                    <form onsubmit="handleRegister(event)">
+                        <div class="form-group">
+                            <label for="registerName">Name</label>
+                            <input type="text" id="registerName">
+                        </div>
+                        <div class="form-group">
+                            <label for="registerEmail">E-Mail *</label>
+                            <input type="email" id="registerEmail" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="registerPassword">Passwort * (min. 8 Zeichen)</label>
+                            <input type="password" id="registerPassword" required minlength="8">
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block">Registrieren</button>
+                    </form>
+                    <p class="auth-switch">
+                        Bereits ein Konto?
+                        <a href="#" onclick="showAuthModal('login')">Jetzt anmelden</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Toast Notifications -->
+        <div id="toastContainer" class="toast-container"></div>
+    </div>
+
+    <script src="/js/app.js"></script>
+</body>
+</html>
